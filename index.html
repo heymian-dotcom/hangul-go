@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>한걸음 · 零基础韩语40音与旅游实战</title>
+  <meta name="description" content="专为完全0基础韩语初学者打造的独立教学 App：系统精讲韩语40音、口型舌位、平送紧音辨析、笔顺描红、收音与5大音变，以及10大旅游高频场景地道对话与首尔真人级双音色离线发音。" />
+  <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#191715" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="한걸음韩语" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" id="brand-home-btn" role="button" tabindex="0" aria-label="返回首页">
+        <div class="brand-seal" aria-hidden="true">한</div>
+        <div class="brand-text">
+          <h1 class="brand-title">한걸음 · 零基础韩语</h1>
+          <p class="brand-sub">40音精讲 · 首尔双音色 · 旅游实战</p>
+        </div>
+      </div>
+
+      <!-- Desktop / Tablet Navigation -->
+      <nav class="desktop-nav" aria-label="主导航">
+        <button type="button" class="nav-btn active" data-tab="home" id="dnav-home">🗺️ 路径</button>
+        <button type="button" class="nav-btn" data-tab="hangul" id="dnav-hangul">🔤 40音精讲</button>
+        <button type="button" class="nav-btn" data-tab="travel" id="dnav-travel">✈️ 旅游韩语</button>
+        <button type="button" class="nav-btn" data-tab="quiz" id="dnav-quiz">🎧 听辨测验</button>
+        <button type="button" class="nav-btn" data-tab="review" id="dnav-review">⭐ 我的</button>
+      </nav>
+
+      <!-- Global Quick Audio Controls (Always 1 tap away!) -->
+      <div class="header-controls">
+        <button type="button" class="chip-toggle" id="btn-voice-toggle" title="切换首尔女声 / 男声">
+          <span id="voice-label">👩 女声</span>
+        </button>
+        <button type="button" class="chip-toggle" id="btn-speed-toggle" title="切换正常语速 / 0.72x 教学慢速">
+          <span id="speed-label">1.0×</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App View -->
+  <main class="app-main" id="app-main" aria-live="polite"></main>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="mobile-nav" aria-label="底部导航">
+    <button type="button" class="nav-btn active" data-tab="home" id="mnav-home">
+      <span class="nav-icon" aria-hidden="true">🗺️</span>
+      <span>路径</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="hangul" id="mnav-hangul">
+      <span class="nav-icon" aria-hidden="true">🔤</span>
+      <span>40音</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="travel" id="mnav-travel">
+      <span class="nav-icon" aria-hidden="true">✈️</span>
+      <span>旅游</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="quiz" id="mnav-quiz">
+      <span class="nav-icon" aria-hidden="true">🎧</span>
+      <span>测验</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="review" id="mnav-review">
+      <span class="nav-icon" aria-hidden="true">⭐</span>
+      <span>我的</span>
+    </button>
+  </nav>
+
+  <!-- Interactive 40-Sound Phonetics Studio Modal -->
+  <div id="studio-root"></div>
+
+  <!-- Fullscreen Show-to-Local Card Overlay -->
+  <div id="showcard-root"></div>
+
+  <!-- Floating Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (100% local, zero external CDN) -->
+  <script src="./audio/index.js"></script>
+  <script src="./data/hangul.js"></script>
+  <script src="./data/rules.js"></script>
+  <script src="./data/travel.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
